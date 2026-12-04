@@ -1,0 +1,41 @@
+item,regra
+Código 1,"Adesão ativa: acordo, contrato ou memorando do governo ou de estatal com Huawei/ZTE, ou memorando entre governos que inclua o 5G"
+Código 2,Neutralidade / status quo: nenhuma restrição; operadores escolhem o fornecedor; edital neutro (inclui participação da Huawei por escolha de operadora privada)
+Código 3,"Abertura com mitigação: norma que impõe exigências sobre FORNECEDORES ou EQUIPAMENTOS de rede (certificação, auditoria, política de segurança do fornecedor, cadeia de suprimentos), sem alvo nominal ou funcional; fornecedores chineses seguem elegíveis. Norma geral de segurança dirigida só aos operadores (SGSI, incidentes) NÃO dá 3: fica 2, com anotação"
+Código 4,"Exclusão parcial: norma ou decisão de estatal que exclui fornecedores chineses de partes da rede (núcleo, rede do governo, rede da operadora estatal). Declarações ou acordos com os EUA NÃO entram na escala (ver acordo_eua)"
+Código 5,Proibição total em toda a rede 5G
+NA,Só quando não há evidência confiável para o país-ano e não há posição anterior conhecida. Marcar sem_evidencia = 1 (0 nos demais casos)
+posicao_herdada,1 quando não houve evento novo e o código repete a posição do ano anterior (nada a reverteu); 0 nos demais casos. Usar no teste de robustez
+Regra 1,"Critério funcional (ex.: Convenção de Budapeste, listagem na B3) conta como restrição dirigida"
+Regra 2,"Vale o que está em vigor em 31/12 de cada ano. Só medidas domésticas observáveis (normas, editais, decisões de estatais) definem o código"
+Regra 3,Medida suspensa na justiça: código da norma editada + registrar na observação; robustez pelo efeito prático
+Regra 4,Exclusão só da rede do governo = código 4
+Regra 5,"País sem 5G comercial: codificar por testes, memorandos e regras; anotar na observação"
+Regra 6,Dois eventos no mesmo ano: registrar o mais restritivo; citar o outro na observação
+Regra 7,Declaração de autoridade sem ato formal não muda o código; escolha comercial de operadora privada não é restrição
+Mês e dia,Preencher só se a fonte trouxer a data; nunca estimar
+sem_evento,Agora é valor de tipo_evento (não de codigo_vd): ano sem fato novo
+Versão,1.1 (25/11/2026): escala passou de 4 para 5 categorias; neutralidade como código 2; NA restrito à falta de evidência
+Versão 1.2,"25/11/2026: código 3 passa a exigir que a norma trate de fornecedores ou equipamentos. Motivo: na v1.1, normas genéricas de segurança da informação (ex.: Colômbia, Res. CRC 5569/2018, anterior ao 5G) virariam 3, medindo maturidade regulatória e não a posição sobre a Huawei."
+Verificação v1.2,25/11/2026: Brasil – Res. Anatel 740/2020 (R-Ciber) exige política de segurança e auditoria de fornecedores = 3 (2020; 2024–2025). Chile – Res. Ex. 1.318/2020 só para operadores = 2 (antes 3). Colômbia – Res. CRC 5569/2018 só SGSI = 2. Argentina – DA 641/2021 e Disp. DNC 1/2022 valem para órgãos públicos = 2. Bolívia – nenhuma norma sobre fornecedores encontrada = sem mudança.
+Pendência resolvida,25/11/2026 (v1.3): parcerias de entes subnacionais ou universidades públicas não dão código 1; só governo central e estatais nacionais. Registrar em ente_subnacional = 1.
+Pendência resolvida,"25/11/2026 (v1.3): acordos e declarações com os EUA saem da escala; registrar em acordo_eua = 1. Motivo: a VD mede restrição observável, não alinhamento diplomático; evita endogeneidade com as VIs de aliança."
+acordo_eua,"1 = declaração, adesão ou acordo com os EUA sobre o 5G vigente no ano (Clean Network, memorando). 0 = não. Deixa de valer quando o governo nega ou revoga a adesão"
+suspensao_judicial,1 = medida restritiva suspensa por decisão judicial em 31/12. 0 = não
+sem_5g,"1 = país sem oferta comercial de 5G (qualquer tecnologia, inclusive DSS) em 31/12. 0 = com oferta"
+ente_subnacional,1 = parceria de governo subnacional ou universidade pública com Huawei/ZTE no 5G no ano. 0 = não
+criterio_funcional,"1 = código do ano se apoia em critério indireto que exclui fornecedores chineses (Budapeste, listagem em bolsa, SCS 9001). 0 = não"
+Versão 1.3,25/11/2026: cria as cinco indicadoras acima; código 4 restrito a normas e decisões de estatais; Equador 2020 recodificado de 4 para 1; Brasil 2020 segue 3 com acordo_eua = 1.
+Regra 8 (VIs),"v1.5: toda VI que varia no tempo entra defasada em um ano (t−1): a linha do ano t recebe o valor do ano t−1. Motivo: a causa precede o efeito; o valor de t−1 já estava dado quando o governo decidiu em t, o que evita causalidade reversa sem escolher uma janela arbitrária. Substitui as médias 2015–2018 e 2016–2018 do desenho original. Anos baixados: 2017–2024."
+tempo_observado,Texto AAAA-MM montado a partir de ano e mes; vazio quando o mês não é conhecido ou quando tipo_evento = sem_evento
+proxy_temporal,"Data de publicação mais antiga, no mesmo ano da linha, entre as fontes do evento (ids_fontes); preferência por datas com dia ou mês. Nunca a data de acesso. Vazio em sem_evento"
+precisao_proxy,dia / mes / ano / ano_aprox (fonte com 'c. AAAA'); vazio quando não há proxy
+tempo_final / tempo_imputado,"tempo_final = tempo_observado; se ausente, os 7 primeiros caracteres da proxy (só com precisão dia ou mes). tempo_imputado = 1 quando veio da proxy, 0 quando observado. Validação (25/11/2026): 41 de 54 eventos com atraso 0; desvios vêm de fontes sobre outro fato do mesmo ano. Script: km_tempo_observado_vs_proxy.R"
+ind_dem_eleitoral / ind_dem_eleitoral_t1,"VI (H3). Índice de democracia eleitoral do V-Dem (v2x_polyarchy), 0–1, medido em 31/12. ind_dem_eleitoral = valor do próprio ano t (descritivo e robustez); ind_dem_eleitoral_t1 = valor de t−1 (modelo principal, Regra 8). Arquivo VDEM_Democracia_Eleitoral_LATAM_2016_2025.csv; 160/160 pareados. Fontes: F194, F195"
+aliado_otan_2018,"VI (H5a). 1 = país membro da OTAN ou grande aliado extra-OTAN (MNNA, 22 U.S.C. §2321k) em 2018; 0 nos demais. Fixa (exceção à Regra 8: condição estrutural medida antes do painel). Na amostra só a Argentina = 1. Fontes: F196, F197"
+Versão 1.4,"25/11/2026: cria tempo_observado, proxy_temporal, precisao_proxy, tempo_final e tempo_imputado (colunas H–L do painel) e as VIs indice_dem_eleitoral e aliado_otan_2018 (colunas AC–AD)."
+Aviso aliado_otan_2018,"Com um único caso positivo, a variável equivale a uma dummy de Argentina no modelo; considerar versão variável no tempo."
+populacao_t1,"VI (H1). População total do ano t−1 (Banco Mundial, WDI, SP.POP.TOTL). No modelo, usar o logaritmo. Gerada por vis_defasadas.R"
+imp_china_t1,"VI (H5b). Percentual das importações totais de bens vindas da China no ano t−1 (WITS, Import Partner Share %). Fonte: F200. Preenchida em 107 de 160 linhas (painel 2018–2023)."
+Limitações imp_china_t1,"Aceitas como limitações (25/11/2026): (1) Haiti e Venezuela sem dado (não reportam); (2) WITS termina em 2022, logo as linhas de 2024 e 2025 ficam vazias; (3) Honduras 2023 vazio; (4) Cuba provável dado espelho, a conferir; (5) quebra no Panamá entre 2020 (23,1%) e 2021 (11,9%), provável mudança de registro: testar robustez sem o Panamá. Modelos com esta VI ficam restritos a 2018–2023."
+Versão 1.5,"25/11/2026: Regra 8 (VIs defasadas em t−1, sem médias). Criadas ind_dem_eleitoral, ind_dem_eleitoral_t1, populacao_t1, pib_pc_ppc_t1 e imp_china_t1; renda em PIB per capita PPC, conforme o desenho. Cuba e Venezuela sem PIB em PPC."
