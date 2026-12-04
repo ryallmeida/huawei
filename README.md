@@ -16,7 +16,9 @@ pacman::p_load(dplyr, readr, tidyr, MASS, car,
 ```
 ## Dataset
 
+```r
 data <- "https://raw.githubusercontent.com/ryallmeida/huawei/refs/heads/main/data/v1.1huawei.csv"
+```
 
 ## Hypotheses (Neack, 2018; Rosenau's typology)
 
